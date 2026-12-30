@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Plan](plan.md) · [Port sequence](../../docs/migration.md)
 
-- [ ] T001 · R1. Pin the source commit in tests/reference/manifest.json. Capture fresh and mixed-v21 forest-wood traces in tests/reference/wood.json using synthetic fixtures. Record before and after each command, RNG, time, counters, stock and blockers. Regenerate twice and compare bytes.
+- [x] T001 · R1. Pin the source commit in tests/reference/manifest.json. Capture fresh and mixed-v21 forest-wood traces in tests/reference/wood.json using synthetic fixtures. Record before and after each command, RNG, time, counters, stock and blockers. Regenerate twice and compare bytes.
 - [ ] T002 · R1–R3. Add minimal TypeScript and Vitest tooling, Decimal wrapper and seeded vectors. Create tests/parity/wood.test.ts and tests/core/registry.test.ts against the expected contracts.
 - [ ] T003 · R1, R3. Build src/engine/next/{registry,host,builtins}.ts, stock and Steam gather handlers plus the fixture v21 decoder. Require both traces green.
 - [ ] T004 · R2. Add fixture production, press and orders modules, their pack and tests/orders/brace.test.ts. Register by composition alone and verify the two-node schedule.
