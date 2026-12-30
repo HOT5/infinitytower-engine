@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infiniti Tower Engine</title>
+<style>
+body{margin:0;background:#102445;color:#f1f7ff;font:1.15rem/1.55 system-ui;display:grid;min-height:100svh;place-items:center}
+main{width:min(86%,64rem);display:grid;grid-template-columns:3fr 2fr;align-items:center;padding:3rem 0}
+h1{font:bold clamp(2.5rem,7vw,5.7rem)/.98 Arial,sans-serif;letter-spacing:-.06em;margin:0}
+p{max-width:38ch;margin:1.6rem 0}
+a{color:#ffcd75;text-underline-offset:.32em;font-weight:600}
+a:focus-visible{outline:2px solid;outline-offset:7px}
+svg{width:100%;max-height:65vh}
+@media(max-width:720px){main{grid-template-columns:1fr}svg{grid-row:1;height:13rem;margin-bottom:2rem}}
+</style>
+<main>
+<section>
+<h1>Infiniti Tower<br>Engine</h1>
+<p>A simulation engine for an offline idle game about how you divide power between machines.</p>
+<p>The engine is in design. There is no playable build yet.</p>
+<a href="https://github.com/HOT5/infinitytower-engine#readme">Read the design documents &#8599;</a>
+</section>
+<svg viewBox="0 0 360 440" aria-hidden="true">
+<defs>
+<g id="floor" stroke="#102445" stroke-width="4" stroke-linejoin="round">
+<path fill="#66cee0" d="M30 90l150-75 150 75-150 75z"/>
+<path fill="#3486b4" d="M30 90v42l150 75v-42z"/>
+<path fill="#215481" d="M330 90v42l-150 75v-42z"/>
+<path stroke="#ffcd75" stroke-width="10" d="M208 171l88-44"/>
+</g>
+</defs>
+<use href="#floor" y="220"/><use href="#floor" y="150"/><use href="#floor" y="80"/><use href="#floor" y="10"/>
+<path fill="#102445" d="M88 100l92-46 92 46-92 46z"/>
+<path fill="#ffcd75" d="M199 66l-65 40h41l-15 28 66-43h-42z"/>
+</svg>
+</main>
+</html>
