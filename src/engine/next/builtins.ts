@@ -15,5 +15,3 @@ export const builtins = [
     }
   }
 ] as const satisfies readonly Module[];
-
-export { withPress, fixture } from "./orders";

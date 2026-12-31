@@ -18,7 +18,7 @@ export function withPress(base: readonly Module[], pack = fixture): Module[] {
     id: "fixture:production", requires: ["core:stock"], command: "advance", advancesTime: true,
     handle: (state, command) => advance(state, command.nowMs)
   }, {
-    id: "fixture:press", requires: ["fixture:production"]
+    id: "fixture:press", revision, requires: ["fixture:production"]
   }, {
     id: "fixture:orders", requires: ["fixture:press", "fixture:production"], command: "order",
     handle(state, command) {

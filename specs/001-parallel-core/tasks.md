@@ -6,7 +6,7 @@
 - [x] T002 · R1–R3. Add minimal TypeScript and Vitest tooling, Decimal wrapper and seeded vectors. Create tests/parity/wood.test.ts and tests/core/registry.test.ts against the expected contracts.
 - [x] T003 · R1, R3. Build src/engine/next/{registry,host,builtins}.ts, stock and Steam gather handlers plus the fixture v21 decoder. Require both traces green.
 - [x] T004 · R2. Add fixture production, press and orders modules, their pack and tests/orders/brace.test.ts. Register by composition alone and verify the two-node schedule.
-- [ ] T005 · R2–R4. Add tests/replay/restart.test.ts with in-memory snapshots, failed commits, duplicate input, repeated timestamps, bulk versus split and module removal.
+- [x] T005 · R2–R4. Add tests/replay/restart.test.ts with in-memory snapshots, failed commits, duplicate input, repeated timestamps, bulk versus split and module removal.
 - [ ] T006 · R1–R4. Run CI, document differences, demonstrate removal of proof modules and confirm no legacy writes. Stop before any live switch.
 
 Next specifications follow ledger stages 2–6, then full catalog and order load gates. R5 remains a release condition.

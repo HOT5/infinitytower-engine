@@ -6,6 +6,7 @@ export interface Commands {
 export type Command = { [K in keyof Commands]: Commands[K] & { kind: K; nowMs: number } }[keyof Commands];
 export interface Module {
   id: string;
+  revision?: number;
   requires: readonly string[];
   advancesTime?: boolean;
   command?: Command["kind"];

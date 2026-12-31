@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { builtins, createProfile, fixture, withPress } from "../../src/engine/next/builtins";
+import { builtins, createProfile } from "../../src/engine/next/builtins";
+import { fixture, withPress } from "../../src/engine/next/orders";
 import { createHost } from "../../src/engine/next/host";
 import trace from "../reference/wood.json";
 
