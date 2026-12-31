@@ -24,3 +24,11 @@ test("whole seconds after the two shared gathers", () => {
     expect(serializeSteam(resumed.state)).toEqual(serializeSteam(state));
   }
 });
+
+test("characterize repeated fractional time before any timing decision", () => {
+  const initial = createInitialSteamState(0, steamContent);
+  const once = advanceSteam(initial, 1500, steamContent).state;
+  const twice = advanceSteam(once, 1500, steamContent).state;
+  expect([once.cursorMs, once.remainderMs]).toEqual([1000, 500]);
+  expect([twice.cursorMs, twice.remainderMs]).toEqual([2000, 0]);
+});
