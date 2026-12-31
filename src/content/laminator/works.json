@@ -1,0 +1,83 @@
+{
+  "id": "dawn:pack/works",
+  "release": "1.0.0",
+  "schema": 1,
+  "features": [
+    { "id": "base:feature/production", "range": "^1.0.0" },
+    { "id": "dawn:feature/laminator", "range": "^1.0.0" }
+  ],
+  "requires": [],
+  "goods": [
+    { "id": "dawn:item/wood", "label": "Wood", "medium": "item", "capacity": "1000", "legacyStock": "wood" },
+    { "id": "dawn:item/strip", "label": "Conductive strip", "medium": "item", "capacity": "1000" },
+    { "id": "dawn:item/reed-strip", "label": "Reed strip", "medium": "item", "capacity": "1000" },
+    { "id": "dawn:fluid/coolant", "label": "Coolant", "medium": "fluid", "capacity": "1000" },
+    { "id": "dawn:fluid/warm-coolant", "label": "Warm coolant", "medium": "fluid", "capacity": "1000" },
+    { "id": "dawn:item/winding", "label": "Sealed winding", "medium": "item", "capacity": "1000" },
+    { "id": "dawn:item/trim", "label": "Trim", "medium": "item", "capacity": "1000" },
+    { "id": "dawn:item/key", "label": "Winding circuit", "medium": "item", "capacity": "1", "reusable": true }
+  ],
+  "tags": [{ "id": "dawn:tag/conductive", "medium": "item", "members": ["dawn:item/strip", "dawn:item/reed-strip"] }],
+  "machines": [
+    { "id": "dawn:machine/bench", "label": "Strip bench", "tier": 1, "lanes": 1, "sockets": 0 },
+    { "id": "dawn:machine/drip", "label": "Drip trap", "tier": 1, "lanes": 1, "sockets": 0 },
+    { "id": "dawn:machine/laminator", "label": "Twin-lane laminator", "tier": 2, "lanes": 2, "sockets": 1, "pattern": ["XCX", "XXX"] }
+  ],
+  "recipes": [
+    {
+      "id": "dawn:recipe/strip",
+      "label": "Cut conductive strips",
+      "template": { "id": "base:template/transform", "major": 1 },
+      "machine": "dawn:machine/bench",
+      "tier": 1,
+      "ticks": 2,
+      "drawPerTick": "0",
+      "consume": [{ "medium": "item", "match": { "item": "dawn:item/wood" }, "units": "2" }],
+      "require": [],
+      "conditions": [],
+      "produce": [{ "medium": "item", "key": "dawn:item/strip", "units": "2" }]
+    },
+    {
+      "id": "dawn:recipe/coolant",
+      "label": "Fill the coolant trap",
+      "template": { "id": "base:template/source", "major": 1 },
+      "machine": "dawn:machine/drip",
+      "tier": 1,
+      "ticks": 2,
+      "drawPerTick": "0",
+      "consume": [],
+      "require": [],
+      "conditions": [],
+      "produce": [{ "medium": "fluid", "key": "dawn:fluid/coolant", "units": "50" }]
+    },
+    {
+      "id": "dawn:recipe/winding",
+      "label": "Seal a winding",
+      "template": { "id": "base:template/transform", "major": 1 },
+      "machine": "dawn:machine/laminator",
+      "tier": 1,
+      "ticks": 4,
+      "drawPerTick": "6",
+      "consume": [
+        { "medium": "item", "match": { "tag": "dawn:tag/conductive" }, "units": "2" },
+        { "medium": "fluid", "match": { "item": "dawn:fluid/coolant" }, "units": "50" }
+      ],
+      "require": [{
+        "match": { "item": "dawn:item/key" }, "location": "installed", "mode": "exclusive", "program": "dawn:program/winding"
+      }],
+      "conditions": [{ "kind": { "id": "dawn:condition/pressure", "major": 1 }, "params": { "min": 3 } }],
+      "produce": [
+        { "medium": "item", "key": "dawn:item/winding", "units": "1" },
+        { "medium": "item", "key": "dawn:item/trim", "units": "1" },
+        { "medium": "fluid", "key": "dawn:fluid/warm-coolant", "units": "40" }
+      ],
+      "replaceable": true
+    }
+  ],
+  "variants": [],
+  "overrides": [],
+  "references": [{
+    "id": "dawn:reference/lining", "label": "Chamber lining",
+    "detail": "The pressure regulator keeps the laminator chamber at three. The winding circuit stays in its socket."
+  }]
+}

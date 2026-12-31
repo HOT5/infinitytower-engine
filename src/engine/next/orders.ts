@@ -7,7 +7,6 @@ export { fixture };
 declare module "./registry" {
   interface Commands {
     order: { requestId: string; output: string };
-    advance: Record<never, never>;
   }
 }
 

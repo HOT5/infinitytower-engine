@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13191c">
+  <title>Outpost · Infiniti Tower Engine</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./game.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="brand" href="../" aria-label="Infiniti Tower Engine home">
+        <span class="brand-mark" aria-hidden="true">⌁</span> Infiniti Tower Engine
+      </a>
+      <span class="save-state" id="save-state" role="status">Opening workshop…</span>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="page-title">
+      <h1>Dawn Outpost</h1>
+      <p>Make your first sealed winding.</p>
+    </div>
+
+    <section class="recovery panel" id="recovery" hidden aria-labelledby="recovery-title">
+      <h2 id="recovery-title">Workshop unavailable</h2>
+      <p id="recovery-reason"></p>
+      <p id="recovery-hint" hidden>Export this save and open it with a compatible build.</p>
+      <a id="export" hidden download="dawn-outpost-save.json">Export saved workshop</a>
+    </section>
+
+    <div class="layout" id="workshop" inert>
+      <div class="work">
+        <section class="panel workshop" aria-labelledby="workshop-title">
+          <div class="panel-header"><h2 id="workshop-title">Workshop</h2><span id="wood-count" class="numeric"></span></div>
+
+          <div class="actions">
+            <div class="action-row">
+              <div>
+                <h3>Forest</h3>
+                <p>Cut 2 wood for the first winding.</p>
+              </div>
+              <button type="button" class="primary" data-action="gather">Gather wood</button>
+            </div>
+            <div class="action-row">
+              <div>
+                <h3>Circuit socket</h3>
+                <p id="socket-note">The winding circuit starts in your tool stock.</p>
+              </div>
+              <button type="button" data-action="socket">Install circuit</button>
+            </div>
+            <div class="action-row">
+              <div>
+                <h3>Generator and regulator</h3>
+                <p>Each running lane needs 6 power. The chamber needs pressure 3.</p>
+              </div>
+              <div class="inputs">
+                <label>Power
+                  <select id="power" aria-label="Generator output">
+                    <option value="0">0 / tick</option>
+                    <option value="6">6 / tick</option>
+                    <option value="12">12 / tick</option>
+                  </select>
+                </label>
+                <label>Pressure
+                  <select id="pressure" aria-label="Chamber pressure">
+                    <option value="0">0</option>
+                    <option value="3">3</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="order-action">
+              <div>
+                <h3>Twin-lane laminator</h3>
+                <p id="quote-note">The order cuts strips and fills the coolant trap as needed.</p>
+              </div>
+              <div class="recipe-actions">
+                <button type="button" class="primary" data-action="winding">Queue winding</button>
+                <button type="button" data-action="parallel">Queue read-only winding</button>
+              </div>
+              <p class="hint">A regular run holds the circuit for one lane. Two read-only runs can share it.</p>
+            </div>
+          </div>
+
+          <details class="prep">
+            <summary>Prepare stock by hand</summary>
+            <div class="recipe-actions">
+              <button type="button" data-action="strip">Cut 2 strips</button>
+              <button type="button" data-action="coolant">Fill coolant trap</button>
+            </div>
+            <p class="hint">Both stations take 2 seconds. They also run automatically as part of a winding order.</p>
+          </details>
+        </section>
+
+        <section class="panel orders" aria-labelledby="orders-title">
+          <div class="panel-header"><h2 id="orders-title">Orders</h2><span id="order-count" class="numeric"></span></div>
+          <p id="notice" role="status" hidden></p>
+          <p id="no-orders" class="empty">When you queue a winding, follow its work here.</p>
+          <ol id="order-list"></ol>
+          <template id="order-template">
+            <li class="order">
+              <div class="order-head"><h3></h3><span class="order-status"></span></div>
+              <p class="order-detail"></p>
+              <progress max="1" value="0"></progress>
+              <button type="button" class="cancel">Cancel order</button>
+            </li>
+          </template>
+        </section>
+      </div>
+
+      <aside class="ledger" aria-label="Outpost ledger">
+        <figure class="panel tower">
+          <div class="panel-header"><h2>Laminator tower</h2><span id="tower-status" class="numeric">Idle</span></div>
+          <div class="tower-lights" aria-hidden="true">
+            <div class="tower-core">ϟ</div>
+            <div class="lane" data-lane="0"><b></b><i></i><i></i></div>
+            <div class="lane" data-lane="1"><b></b><i></i><i></i></div>
+            <div class="tower-foot"></div>
+          </div>
+          <figcaption id="tower-caption">Both lanes idle.</figcaption>
+        </figure>
+
+        <section class="panel" aria-labelledby="stock-title">
+          <div class="panel-header"><h2 id="stock-title">Inventory</h2></div>
+          <dl id="inventory"></dl>
+          <details class="stock-tools">
+            <summary>Clear spare byproducts</summary>
+            <div class="recipe-actions">
+              <button type="button" data-clear="dawn:item/trim">Clear 1 trim</button>
+              <button type="button" data-clear="dawn:fluid/warm-coolant">Drain warm coolant</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="panel feature-panel" aria-labelledby="features-title">
+          <div class="panel-header"><h2 id="features-title">Discovered features</h2></div>
+          <p id="feature-intro"></p>
+          <details>
+            <summary>View installed rules</summary>
+            <ul id="feature-list"></ul>
+          </details>
+          <details id="reference">
+            <summary>Workshop field notes</summary>
+            <p id="reference-note"></p>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="frame">Outpost preview · Saves stay in this browser.</footer>
+  <noscript><p class="frame">Enable JavaScript to run the Outpost engine.</p></noscript>
+</body>
+</html>

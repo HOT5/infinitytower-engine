@@ -3,18 +3,27 @@
   "name": "infinitytower-engine",
   "type": "module",
   "scripts": {
+    "features": "node scripts/features.mjs",
+    "features:check": "node scripts/features.mjs --check",
+    "bench:features": "node scripts/benchmark.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src tests --ext .ts",
-    "build": "tsc --outDir dist",
+    "lint": "eslint src tests bench --ext .ts",
+    "build": "npm run features:check && tsc --outDir dist/core && node scripts/build-pages.mjs",
     "test": "vitest run",
     "ci": "npm run typecheck && npm run lint && npm run build && npm test"
   },
   "dependencies": {
-    "break_infinity.js": "2.2.0"
+    "@noble/hashes": "2.0.1",
+    "break_infinity.js": "2.2.0",
+    "semver": "7.8.6",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/semver": "7.8.0",
     "@typescript-eslint/eslint-plugin": "7.18.0",
     "@typescript-eslint/parser": "7.18.0",
+    "esbuild": "0.28.2",
     "eslint": "8.57.1",
     "typescript": "5.9.3",
     "vitest": "2.1.9"
