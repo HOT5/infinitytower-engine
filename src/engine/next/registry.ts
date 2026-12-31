@@ -2,6 +2,7 @@ import type { Profile } from "./profile";
 
 export interface Commands {
   gather: { sourceId: string };
+  advance: Record<never, never>;
 }
 export type Command = { [K in keyof Commands]: Commands[K] & { kind: K; nowMs: number } }[keyof Commands];
 export interface Module {

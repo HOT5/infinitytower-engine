@@ -7,7 +7,7 @@
     "features:check": "node scripts/features.mjs --check",
     "bench:features": "node scripts/benchmark.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src tests --ext .ts",
+    "lint": "eslint src tests bench --ext .ts",
     "build": "npm run features:check && tsc --outDir dist/core && node scripts/build-pages.mjs",
     "test": "vitest run",
     "ci": "npm run typecheck && npm run lint && npm run build && npm test"
@@ -19,6 +19,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@types/node": "24.19.5",
     "@types/semver": "7.8.0",
     "@typescript-eslint/eslint-plugin": "7.18.0",
     "@typescript-eslint/parser": "7.18.0",
