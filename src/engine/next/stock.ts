@@ -25,3 +25,13 @@ export function credit(stock: Inventory, id: string, value: string): Inventory {
   if (!gain.gt(0) || !next.sub(previous).eq(gain)) throw Error("invalid credit");
   return { ...stock, [id]: next.toString() };
 }
+
+export function debit(stock: Inventory, id: string, value: string): Inventory {
+  const previous = quantity(stock[id]);
+  const cost = quantity(value);
+  const next = previous.sub(cost);
+  if (!cost.gt(0) || next.lt(0) || !next.add(cost).eq(previous) || next.eq(previous)) {
+    throw Error("insufficient or imprecise stock");
+  }
+  return { ...stock, [id]: next.toString() };
+}

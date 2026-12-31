@@ -10,8 +10,10 @@ export const builtins = [
     id: "steam:gather", requires: ["core:stock"], command: "gather",
     handle(state, command) {
       const { sourceId, resource, amount } = catalog.gather;
-      if (command.sourceId !== sourceId) throw Error("unsupported source");
+      if (command.kind !== "gather" || command.sourceId !== sourceId) throw Error("unsupported source");
       return { ...state, inventory: credit(state.inventory, resource, amount) };
     }
   }
 ] as const satisfies readonly Module[];
+
+export { withPress, fixture } from "./orders";

@@ -1,0 +1,9 @@
+{
+  "revision": 1,
+  "installed": true,
+  "power": 1,
+  "recipes": [
+    { "id": "fixture:cut", "input": "wood", "amount": "2", "output": "fixture:strip", "ticks": 2 },
+    { "id": "fixture:press", "input": "fixture:strip", "amount": "1", "output": "fixture:brace", "ticks": 1 }
+  ]
+}

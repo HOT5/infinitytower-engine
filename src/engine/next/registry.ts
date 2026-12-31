@@ -1,9 +1,13 @@
 import type { Profile } from "./profile";
 
-export type Command = { kind: "gather"; sourceId: string; nowMs: number };
+export interface Commands {
+  gather: { sourceId: string };
+}
+export type Command = { [K in keyof Commands]: Commands[K] & { kind: K; nowMs: number } }[keyof Commands];
 export interface Module {
   id: string;
   requires: readonly string[];
+  advancesTime?: boolean;
   command?: Command["kind"];
   handle?: (state: Profile, command: Command) => Profile;
 }

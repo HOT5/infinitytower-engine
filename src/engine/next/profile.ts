@@ -48,7 +48,8 @@ export function createProfile(cursorMs: number, original?: string) {
   };
 }
 
-export type Profile = ReturnType<typeof createProfile>;
+export interface Slices { inventory: Inventory }
+export type Profile = ReturnType<typeof createProfile> & Slices;
 
 export function project(state: Profile) {
   const { cursorMs, remainderMs, rng, inventory, facts, counters, proof } = state;
