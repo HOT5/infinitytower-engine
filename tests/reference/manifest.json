@@ -1,0 +1,10 @@
+{
+  "repository": "HOT5/infinitytower",
+  "commit": "d56ee39cbd4a763731c5e3a43bf1690d21e5d01d",
+  "srcContentTree": "3b0da41eb2c005a7a80ba177a7a5658d1dc9f44c",
+  "fixture": "tests/unit/steam/fixtures.ts",
+  "actions": "First two steamWalkthrough gathers at each profile clock, without tutorial overrides",
+  "fresh": "createInitialSteamState at 0 ms, steam-0 counter 0",
+  "mixedV21": "JSON.stringify(v21SteamFixture()) saved at 1000 ms, migrated at 61000 ms, steam-61000 counter 0, paused v21-fixture counter 7",
+  "woodSha256": "366e309d6854995ae86fe53b38d0d04d6fbd73419c2bb4cbb75c1e91d82a3c1b"
+}
