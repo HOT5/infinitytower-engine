@@ -24,10 +24,20 @@ for (const [name, time, original, steps] of [
             expect(restored).toStrictEqual(state);
             state = restored;
           }
-          expect(state.original).toBe(original);
+          expect("original" in state ? state.original : undefined).toBe(original);
           expect(project(state)).toStrictEqual(after);
         }
       }
     }
   });
 }
+
+test("paused progress survives verbatim input and rejects changed snapshots", () => {
+  const original = " " + trace.mixedV21.original + "\n";
+  const state = createProfile(61000, original);
+  expect(reload(JSON.stringify(state), 61000)).toMatchObject({ original });
+  expect(() => reload(JSON.stringify(state), 62000)).toThrow();
+  expect(() => reload(JSON.stringify({ ...state, legacy: null }), 61000)).toThrow();
+  expect(() => createProfile(61000, original.replace('"9"', '"-9"'))).toThrow();
+  expect(() => createProfile(61000, original.replace('"version":21', '"version":20'))).toThrow();
+});
