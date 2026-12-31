@@ -1,0 +1,26 @@
+{
+  "id": "field:pack/parallel",
+  "release": "1.0.0",
+  "schema": 1,
+  "features": [
+    { "id": "base:feature/production", "range": "^1.0.0" },
+    { "id": "dawn:feature/laminator", "range": "^1.0.0" }
+  ],
+  "requires": [{ "id": "dawn:pack/works", "range": "^1.0.0" }],
+  "goods": [],
+  "tags": [],
+  "machines": [],
+  "recipes": [],
+  "variants": [{
+    "id": "field:recipe/parallel-winding",
+    "base": "dawn:recipe/winding",
+    "replace": {
+      "label": "Read-only winding",
+      "require": [{
+        "match": { "item": "dawn:item/key" }, "location": "installed", "mode": "shared", "program": "dawn:program/winding"
+      }]
+    }
+  }],
+  "overrides": [],
+  "references": []
+}

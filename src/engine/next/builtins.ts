@@ -1,17 +1,7 @@
-import catalog from "../../content/steam.json";
-import { credit } from "./stock";
-import type { Module } from "./registry";
+export { builtins, createProfile, reload, project } from "./legacy-builtins";
+import feature0 from "./modules/laminator/index";
+import feature1 from "./modules/production/index";
+import feature2 from "./modules/stock/index";
 
-export { createProfile, reload, project } from "./profile";
-
-export const builtins = [
-  { id: "core:stock", requires: [] },
-  {
-    id: "steam:gather", requires: ["core:stock"], command: "gather",
-    handle(state, command) {
-      const { sourceId, resource, amount } = catalog.gather;
-      if (command.kind !== "gather" || command.sourceId !== sourceId) throw Error("unsupported source");
-      return { ...state, inventory: credit(state.inventory, resource, amount) };
-    }
-  }
-] as const satisfies readonly Module[];
+export const featureEntries = Object.freeze([feature0, feature1, feature2]);
+export const behaviorDigest = "9acac9301b88f4e5e773b8d84cc8335aa47ff2bbd28356a166c9b58562feac49";
